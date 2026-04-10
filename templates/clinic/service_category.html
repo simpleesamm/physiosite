@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }} — CARE Centre{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb + Hero -->
+<section class="bg-gradient-to-r from-brand-800 to-brand-600 text-white py-14 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-5xl mx-auto">
+    <nav class="text-sm text-brand-200 mb-5 flex items-center gap-2">
+      <a href="{% url 'home' %}" class="hover:text-white transition-colors">Home</a>
+      <span>›</span>
+      <a href="{% url 'service_group' category.display_group.slug %}"
+         class="hover:text-white transition-colors">
+        {{ category.display_group.name }}
+      </a>
+      <span>›</span>
+      <span class="text-white font-medium">{{ category.name }}</span>
+    </nav>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">{{ category.name }}</h1>
+    {% if category.description %}
+    <p class="text-brand-100 text-base max-w-2xl">{{ category.description }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Conditions grid -->
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <h2 class="text-xl font-bold text-gray-700 mb-7">
+    Conditions we treat
+    <span class="text-sm font-normal text-gray-400 ml-2">({{ conditions|length }})</span>
+  </h2>
+
+  {% if conditions %}
+  <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% for cond in conditions %}
+    <a href="{% url 'condition_detail' cond.slug %}"
+       class="group relative block overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 bg-brand-800"
+       style="height: 200px;">
+
+      {% if cond.image_url %}
+      <img src="{{ cond.image_url }}" alt="{{ cond.name }}"
+           class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+      {% endif %}
+
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10"></div>
+
+      <div class="absolute bottom-0 left-0 right-0 p-4">
+        <h3 class="text-white font-bold text-sm leading-snug mb-1">{{ cond.name }}</h3>
+        {% with physio_count=cond.physios.count %}
+        <div class="flex items-center justify-between">
+          {% if physio_count %}
+          <span class="text-white/60 text-xs">{{ physio_count }} specialist{{ physio_count|pluralize }}</span>
+          {% else %}<span></span>{% endif %}
+          <span class="text-white/80 text-sm font-bold group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+        {% endwith %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="text-gray-400 text-center py-12">No conditions listed yet. Check back soon.</p>
+  {% endif %}
+</section>
+
+{% endblock %}

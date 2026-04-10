@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}CARE Centre{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+</head>
+<body class="bg-slate-50 text-gray-800 min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Navigation -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="{% url 'home' %}" class="flex items-center gap-2 shrink-0">
+          <span class="text-2xl font-extrabold tracking-tight">
+            <span class="text-brand-800">CARE</span> <span class="text-brand-500 font-light">Centre</span>
+          </span>
+        </a>
+
+        <!-- Desktop nav: service groups -->
+        <div class="hidden lg:flex items-center gap-1">
+          {% for group in display_groups %}
+          <a href="{% url 'service_group' group.slug %}"
+             class="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-brand-700 hover:bg-brand-50 transition-colors">
+            {{ group.icon }} {{ group.name }}
+          </a>
+          {% endfor %}
+        </div>
+
+        <!-- CTA -->
+        <a href="#contact"
+           class="hidden sm:inline-flex items-center bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+          Book Appointment
+        </a>
+
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white">
+      <div class="px-4 py-3 space-y-1">
+        {% for group in display_groups %}
+        <a href="{% url 'service_group' group.slug %}"
+           class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-700">
+          {{ group.icon }} {{ group.name }}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page content -->
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-gray-900 text-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div>
+          <p class="text-2xl font-extrabold mb-3">
+            <span class="text-white">CARE</span> <span class="text-brand-400 font-light">Centre</span>
+          </p>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Centre for Advanced Rehabilitation Excellence. Our team of specialists is here
+            to help you move better and live well.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4 text-gray-200">Our Services</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            {% for group in display_groups %}
+            <li>
+              <a href="{% url 'service_group' group.slug %}"
+                 class="hover:text-white transition-colors">
+                {{ group.name }}
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4 text-gray-200">Contact Us</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li>📍 123 Orchard Road, Singapore 238858</li>
+            <li>📞 +65 6123 4567</li>
+            <li>✉️ hello@carecentre.sg</li>
+            <li>🕗 Mon–Fri 8am–7pm · Sat 8am–1pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-10 pt-6 text-center text-xs text-gray-500">
+        © {% now "Y" %} CARE Centre. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python manage.py startapp clinic)",
+      "Bash(.venv/Scripts/python manage.py makemigrations clinic)",
+      "Bash(.venv/Scripts/pip install:*)",
+      "Bash(.venv/Scripts/python manage.py migrate)",
+      "Bash(.venv/Scripts/python manage.py seed_data)",
+      "Bash(.venv/Scripts/python manage.py check)",
+      "WebFetch(domain:www.ufit.com.sg)",
+      "Bash(.venv/Scripts/pip freeze:*)",
+      "Bash(.venv/Scripts/pip show:*)"
+    ]
+  }
+}

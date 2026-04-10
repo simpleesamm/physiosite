@@ -1,0 +1,50 @@
+/* PhysioConnect custom styles */
+
+/* Line-clamp utilities (Tailwind CDN may not include these in all versions) */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Smooth focus transitions */
+input:focus {
+  outline: none;
+}
+
+/* Autocomplete item highlight */
+#autocomplete-dropdown li.active,
+#autocomplete-dropdown li:hover {
+  background-color: #eff6ff;
+}
+
+/* Aspect-video for YouTube iframes */
+.aspect-video {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+}
+
+.aspect-video iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}

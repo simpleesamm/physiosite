@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CARE Centre — Advanced Rehabilitation{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero ─────────────────────────────────────────────────── -->
+<section class="relative flex items-center min-h-[620px] md:min-h-[720px] overflow-hidden">
+
+  <!-- Background image -->
+  <div class="absolute inset-0">
+    <img
+      src="https://images.pexels.com/photos/3984340/pexels-photo-3984340.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80"
+      alt="Physiotherapy treatment session"
+      class="w-full h-full object-cover object-center"
+    />
+    <!-- Dark gradient overlay — lighter at top, heavier at bottom of image -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/75"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+    <p class="text-blue-200 font-semibold uppercase tracking-widest text-sm mb-5">
+      Centre for Advanced Rehabilitation Excellence
+    </p>
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 text-white drop-shadow-lg">
+      Find the right care<br class="hidden sm:block" /> for your condition
+    </h1>
+    <p class="text-gray-200 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+      Describe your issue and we'll connect you with the right specialist.
+    </p>
+
+    <!-- Search -->
+    <div class="relative max-w-2xl mx-auto" id="search-container">
+      <form id="search-form" autocomplete="off" onsubmit="return false">
+        <div class="flex items-center bg-white rounded-2xl shadow-2xl overflow-hidden focus-within:ring-4 focus-within:ring-blue-300 transition-all">
+          <div class="pl-5 text-gray-400 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+            </svg>
+          </div>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="e.g. ACL, back pain, stroke, knee replacement…"
+            class="flex-1 px-4 py-4 text-gray-800 text-base outline-none bg-transparent placeholder-gray-400"
+            aria-label="Search conditions"
+            aria-autocomplete="list"
+            aria-controls="autocomplete-dropdown"
+          />
+          <button type="submit"
+                  class="m-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-5 py-3 rounded-xl transition-colors shrink-0">
+            Search
+          </button>
+        </div>
+      </form>
+
+      <!-- Autocomplete dropdown -->
+      <ul id="autocomplete-dropdown"
+          role="listbox"
+          class="hidden absolute left-0 right-0 top-full mt-1 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-50 max-h-80 overflow-y-auto text-left">
+      </ul>
+    </div>
+
+    <!-- Quick-pick chips -->
+    <div class="mt-7 flex flex-wrap justify-center gap-2 text-sm">
+      <span class="text-gray-300">Popular:</span>
+      {% for group in display_groups %}
+        {% for cat in group.categories.all %}
+          {% for cond in cat.conditions.all|slice:":1" %}
+          <a href="{% url 'condition_detail' cond.slug %}"
+             class="bg-white/15 hover:bg-white/25 text-white border border-white/20 px-3 py-1 rounded-full transition-colors backdrop-blur-sm">
+            {{ cond.name }}
+          </a>
+          {% endfor %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Our Services ───────────────────────────────────────────── -->
+<section id="services" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="text-center mb-14">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">Our Services</h2>
+    <p class="text-gray-500 text-lg max-w-xl mx-auto">
+      Browse our specialist rehabilitation programs or search above for your specific condition.
+    </p>
+  </div>
+
+  {% for group in display_groups %}
+  <div class="mb-14">
+    <!-- Group header -->
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-3xl leading-none">{{ group.icon }}</span>
+      <a href="{% url 'service_group' group.slug %}"
+         class="text-xl font-bold text-gray-900 hover:text-brand-700 transition-colors">
+        {{ group.name }}
+      </a>
+      <div class="flex-1 border-t border-gray-200 ml-1"></div>
+      <a href="{% url 'service_group' group.slug %}"
+         class="text-sm text-brand-600 hover:text-brand-800 font-medium whitespace-nowrap">
+        View all →
+      </a>
+    </div>
+
+    <!-- Image cards grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {% for cat in group.categories.all %}
+      <a href="{% url 'service_category' cat.slug %}"
+         class="group relative block overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 bg-brand-800"
+         style="height: 220px;">
+
+        <!-- Background image -->
+        {% if cat.image_url %}
+        <img
+          src="{{ cat.image_url }}"
+          alt="{{ cat.name }}"
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+        />
+        {% endif %}
+
+        <!-- Gradient overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 group-hover:from-black/90 transition-all duration-300"></div>
+
+        <!-- Text content pinned to bottom -->
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <h3 class="text-white font-bold text-base leading-snug mb-1">{{ cat.name }}</h3>
+          <div class="flex items-center justify-between">
+            <span class="text-white/60 text-xs">
+              {{ cat.conditions.count }} condition{{ cat.conditions.count|pluralize }}
+            </span>
+            <span class="text-white/80 text-sm font-bold group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<!-- ── Why choose us ─────────────────────────────────────────── -->
+<section class="bg-brand-800 text-white py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl font-extrabold text-center mb-12">Why CARE Centre?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="text-5xl mb-4">🎓</div>
+        <h3 class="font-bold text-lg mb-2">Expert Specialists</h3>
+        <p class="text-brand-200 text-sm leading-relaxed">
+          Our team holds advanced qualifications in their specialties and stays current
+          with evidence-based practice.
+        </p>
+      </div>
+      <div class="text-center">
+        <div class="text-5xl mb-4">🎯</div>
+        <h3 class="font-bold text-lg mb-2">Condition-Focused Care</h3>
+        <p class="text-brand-200 text-sm leading-relaxed">
+          Every treatment plan is tailored to your specific condition, goals,
+          and lifestyle — not a generic protocol.
+        </p>
+      </div>
+      <div class="text-center">
+        <div class="text-5xl mb-4">📈</div>
+        <h3 class="font-bold text-lg mb-2">Measurable Progress</h3>
+        <p class="text-brand-200 text-sm leading-relaxed">
+          We track your outcomes at every session so you can see how far
+          you've come and what's next.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/search.js' %}"></script>
+{% endblock %}

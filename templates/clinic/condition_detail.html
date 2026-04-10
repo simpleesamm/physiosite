@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ condition.name }} — PhysioConnect{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb + Hero -->
+<section class="relative overflow-hidden text-white" style="min-height: 320px;">
+  <!-- Background image or gradient fallback -->
+  {% if condition.image_url %}
+  <div class="absolute inset-0">
+    <img src="{{ condition.image_url }}" alt="{{ condition.name }}"
+         class="w-full h-full object-cover object-center" />
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/65 to-black/40"></div>
+  </div>
+  {% else %}
+  <div class="absolute inset-0 bg-gradient-to-r from-brand-900 to-brand-700"></div>
+  {% endif %}
+
+  <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <nav class="text-sm text-white/60 mb-5 flex items-center gap-2 flex-wrap">
+      <a href="{% url 'home' %}" class="hover:text-white transition-colors">Home</a>
+      <span>›</span>
+      <a href="{% url 'service_group' condition.service_category.display_group.slug %}"
+         class="hover:text-white transition-colors">
+        {{ condition.service_category.display_group.name }}
+      </a>
+      <span>›</span>
+      <a href="{% url 'service_category' condition.service_category.slug %}"
+         class="hover:text-white transition-colors">
+        {{ condition.service_category.name }}
+      </a>
+      <span>›</span>
+      <span class="text-white font-medium">{{ condition.name }}</span>
+    </nav>
+
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-4 drop-shadow">{{ condition.name }}</h1>
+    {% if condition.summary %}
+    <p class="text-white/85 text-base md:text-lg max-w-3xl leading-relaxed">
+      {{ condition.summary }}
+    </p>
+    {% endif %}
+  </div>
+</section>
+
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+
+  <!-- ── About this condition ── -->
+  {% if condition.description %}
+  <section>
+    <h2 class="text-2xl font-bold text-gray-900 mb-5">About This Condition</h2>
+    <div class="prose prose-slate max-w-none text-gray-600 leading-relaxed">
+      {{ condition.description|linebreaksbr }}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- ── Our Specialists ── -->
+  {% if physios %}
+  <section>
+    <h2 class="text-2xl font-bold text-gray-900 mb-2">Our Specialists</h2>
+    <p class="text-gray-500 mb-7">
+      Meet the physiotherapists who treat {{ condition.name }}.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for physio in physios %}
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col">
+        <!-- Photo / Avatar -->
+        <div class="flex items-center gap-4 mb-4">
+          {% if physio.photo %}
+          <img src="{{ physio.photo.url }}"
+               alt="{{ physio.name }}"
+               class="w-16 h-16 rounded-full object-cover ring-2 ring-brand-100 shrink-0" />
+          {% else %}
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-brand-600 to-brand-800 flex items-center justify-center text-white font-bold text-xl shrink-0 ring-2 ring-brand-100">
+            {{ physio.initials }}
+          </div>
+          {% endif %}
+          <div class="min-w-0">
+            <p class="font-semibold text-gray-900 leading-snug">{{ physio.name }}</p>
+            <p class="text-sm text-brand-600 font-medium mt-0.5">{{ physio.title }}</p>
+          </div>
+        </div>
+        {% if physio.bio %}
+        <p class="text-sm text-gray-500 leading-relaxed flex-1 line-clamp-4">{{ physio.bio }}</p>
+        {% endif %}
+        <div class="mt-5 pt-4 border-t border-gray-100">
+          <a href="#contact"
+             class="inline-flex w-full justify-center items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition-colors">
+            Book with {{ physio.name|truncatewords:1 }}
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% else %}
+  <section>
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Our Specialists</h2>
+    <p class="text-gray-400">Specialists for this condition coming soon.</p>
+  </section>
+  {% endif %}
+
+  <!-- ── Educational Videos ── -->
+  {% if videos %}
+  <section>
+    <h2 class="text-2xl font-bold text-gray-900 mb-2">Educational Videos</h2>
+    <p class="text-gray-500 mb-7">Learn more about {{ condition.name }} through these resources.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {% for video in videos %}
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="aspect-video">
+          <iframe
+            src="{{ video.embed_url }}"
+            title="{{ video.caption|default:condition.name }}"
+            class="w-full h-full"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        {% if video.caption %}
+        <div class="px-4 py-3">
+          <p class="text-sm text-gray-600 font-medium">{{ video.caption }}</p>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- ── Related Images ── -->
+  {% if images %}
+  <section>
+    <h2 class="text-2xl font-bold text-gray-900 mb-7">Related Images</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      {% for img in images %}
+      {% if img.src %}
+      <figure class="group rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow bg-white">
+        <img
+          src="{{ img.src }}"
+          alt="{{ img.caption|default:condition.name }}"
+          class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
+        />
+        {% if img.caption %}
+        <figcaption class="px-3 py-2 text-xs text-gray-500">{{ img.caption }}</figcaption>
+        {% endif %}
+      </figure>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- ── Back link ── -->
+  <div class="pt-4 border-t border-gray-200">
+    <a href="{% url 'service_category' condition.service_category.slug %}"
+       class="inline-flex items-center gap-2 text-brand-600 hover:text-brand-800 font-medium transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 19l-7-7 7-7"/>
+      </svg>
+      Back to {{ condition.service_category.name }}
+    </a>
+  </div>
+
+</div>
+{% endblock %}
